@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Mother’s Day!</title>
+<style>
+  body { margin:0; min-height:100svh; display:grid; place-items:center; background:#f9f2e0 }
+  main { position:relative; width:min(100%, 66.6667svh, 720px) }
+  img { display:block; width:100%; mask-image:linear-gradient(to right,transparent,black 3%,black 97%,transparent) }
+  a { position:absolute; left:1%; right:1%; height:17.5%; border-radius:6% / 20%; transition:background .18s }
+  a:nth-child(1) { top:32.4% }
+  a:nth-child(2) { top:52.3% }
+  a:nth-child(3) { top:72.8% }
+  a:hover { background:#ffffff24 }
+  a:focus-visible { outline:3px dashed #233655 }
+  a:active { background:#27385016 }
+</style>
+<main>
+  <img src="card.png" alt="Happy Mother’s Day!">
+  <nav aria-label="Games">
+    <a href="connections.html" aria-label="Connections"></a>
+    <a href="words/index.html" aria-label="Wordle"></a>
+    <a href="cryptic/index.html" aria-label="Minute Cryptic"></a>
+  </nav>
+</main>
+</html>
+
