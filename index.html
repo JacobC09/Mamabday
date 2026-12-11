@@ -1,27 +1,37 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Mother’s Day!</title>
-<style>
-  body { margin:0; min-height:100svh; display:grid; place-items:center; background:#f9f2e0 }
-  main { position:relative; width:min(100%, 66.6667svh, 720px) }
-  img { display:block; width:100%; mask-image:linear-gradient(to right,transparent,black 3%,black 97%,transparent) }
-  a { position:absolute; left:1%; right:1%; height:17.5%; border-radius:6% / 20%; transition:background .18s }
-  a:nth-child(1) { top:32.4% }
-  a:nth-child(2) { top:52.3% }
-  a:nth-child(3) { top:72.8% }
-  a:hover { background:#ffffff24 }
-  a:focus-visible { outline:3px dashed #233655 }
-  a:active { background:#27385016 }
-</style>
-<main>
-  <img src="card.png" alt="Happy Mother’s Day!">
-  <nav aria-label="Games">
-    <a href="connections.html" aria-label="Connections"></a>
-    <a href="words/index.html" aria-label="Wordle"></a>
-    <a href="cryptic/index.html" aria-label="Minute Cryptic"></a>
-  </nav>
-</main>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Happy Bday Mom</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <main class="birthday">
+        <header class="birthday-card">
+            <h1><img src="birthday-art/happy-bday-mom.webp" width="1536" height="890" alt="Happy Bday Mom"></h1>
+            <div class="sprite gift" aria-hidden="true"><img src="birthday-art/gift.webp" width="338" height="369" alt=""></div>
+            <div class="sprite cake" aria-hidden="true"><img src="birthday-art/cake.webp" width="321" height="398" alt=""></div>
+            <div class="sprite star" aria-hidden="true"><img src="birthday-art/star.webp" width="282" height="309" alt=""></div>
+            <div class="sprite heart" aria-hidden="true"><img src="birthday-art/heart.webp" width="339" height="306" alt=""></div>
+        </header>
+        <nav class="games" aria-label="Games">
+            <a class="game connections" href="connections/">
+                <span class="game-icon connections-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>Connections</span>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="game wordle" href="wordle/">
+                <span class="game-icon wordle-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span>Wordle</span>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="game cryptic" href="cryptic/">
+                <span class="game-icon cryptic-icon" aria-hidden="true">?</span>
+                <span>Minute Cryptic</span>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+        </nav>
+    </main>
+</body>
 </html>
-

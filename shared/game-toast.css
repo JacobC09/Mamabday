@@ -1,0 +1,21 @@
+.toastify.game-toast {
+    box-sizing: border-box;
+    padding: 10px 14px;
+    background: #262626;
+    color: #fafafa;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+    left: auto;
+    right: max(15px, env(safe-area-inset-right));
+    margin-inline: 0;
+    max-width: min(22rem, calc(100% - 15px - max(15px, env(safe-area-inset-right))));
+    font: 600 0.875rem/1.4 "Trebuchet MS", Arial, sans-serif;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: default;
+    transition: opacity 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toastify.game-toast { transition: none; }
+}

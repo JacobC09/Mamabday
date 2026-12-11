@@ -1,231 +1,503 @@
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body {
-  margin: 0;
-  color: #241d34;
-  background: #fffdf7;
-  font: 16px/1.5 "Trebuchet MS", Arial, sans-serif;
-}
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px clamp(14px, 4vw, 48px);
-}
-button, a {
-  color: inherit;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  font: 600 15px/1.3 "Trebuchet MS", Arial, sans-serif;
-  padding: 12px 4px;
-}
-button:disabled { opacity: .5; cursor: default; }
-header button:hover, a:hover { text-decoration: underline; }
-main {
-  width: min(590px, 94%);
-  margin: clamp(20px, 6vh, 75px) auto;
-  text-align: center;
-}
-h1 {
-  font: 900 clamp(30px, 7vw, 44px)/1.1 Georgia, serif;
-  letter-spacing: -.05em;
-  margin: 0 auto 32px;
-}
-section { padding: 24px 10px; }#clue { font: 600 clamp(24px, 5vw, 32px)/1.35 Georgia, serif; margin: 0 auto 36px; }
-.highlight { background: linear-gradient(transparent 48%, #fff2b1 48% 95%, transparent 95%); }
-.answer { display: block; position: relative; width: min(100%, 350px); margin: auto; }
-#boxes { display: grid; grid-template-columns: repeat(var(--count), 1fr); gap: 0; }
-#boxes span {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  background: #fff;
-  border: 2px solid #241d34;
-  border-radius: 0;
-  font: bold clamp(23px, 6vw, 34px) Georgia, serif;
-}
-input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  font-size: 18px;
-  cursor: text;
-}
-.answer:focus-within .current {  box-shadow: 0 0 0 3px #ddceff; }
-#boxes.solved span { background: #f5d1fd; color: black; border-color: black; }
-#status { min-height: 24px; margin: clamp(12px,2.6svh,26px) auto; font-weight: bold; }
-.actions { display: flex; justify-content: center; gap: 16px; }
-.actions button, .primary {
-  border: 1.5px solid #241d34;
-  border-radius: 24px;
-  padding: 13px clamp(10px, 3vw, 24px);
-  display: inline-block;
-}
-.primary { background: #33254c; color: white; }
-#notes {
-  max-width: 510px;
-  margin: 20px auto;
-  padding: 14px 18px;
-  background: #efe9ff;
-  text-align: left;
-  border-left: 3px solid #7550b3;
-}
-#notes strong { display: block; margin-bottom: 4px; }
-#reveal { margin-top: 18px; font-size: 16px; font-weight: normal; text-decoration: underline; }
-dialog {
-  color: inherit;
-  width: min(420px, 93%);
-  background: #fff;
-  border: 1px solid #d4deea;
-  padding: 24px;
-  border-radius: 12px;
-}
-dialog::backdrop { background: #16305966; }
-h2 { font-family: Georgia, serif; margin: 0; }
-#boxes span + span { border-left: 0; }
-#boxes .current { background: #eee5ff; }
-#boxes span { font-family: Arial, sans-serif; }
-#hint { background: #ffdf75; }
-#notes { border-radius: 6px; }
-header { border-bottom: 1px solid #ded9e5; padding-block: 6px; }
-@media(prefers-reduced-motion:no-preference) {
-  #notes:not([hidden]), #boxes.solved { animation: rise .3s ease-out; }
-  @keyframes rise { from { opacity: .3; transform: translateY(6px); } }
-}
-body { background:#add3ff; color:#111; font-family:Arial,sans-serif; }
-header,main,#keys { width:min(100%,740px); margin:auto; }
-header { padding:0 16px; border:0; }
-h1 { font:900 clamp(25px,5vw,34px) Arial; margin:0; letter-spacing:0; }
-section { padding:20px 16px 205px; }
-#clue { background:white; border-radius:8px; text-align:left; padding:18px 22px; font:500 clamp(22px,4vw,29px)/1.4 Arial; margin-bottom:clamp(30px,6svh,64px); }
-#boxes { border:4px solid black; border-radius:8px; overflow:hidden; }
-#boxes span { border:0; font-size:clamp(30px,9vw,42px); font-weight:1000; }
-#boxes span + span { border-left:3px solid black; }
-#boxes .current,.answer:focus-within .current { background:#f4d3fe; box-shadow:none; }
-.actions button,.primary { color:black; border:3px solid black; font:italic 900 19px Georgia; background:white; box-shadow:2px 3px black; padding:10px 24px; }
-#hint { background:#fff2b1; }
-#check:disabled { background:transparent; box-shadow:none; }
-#keys { position:fixed; bottom:0; left:0; right:0; padding:6px 10px; background:#add3ff; }
-#keys div { display:flex; gap:5px; margin-top:5px; }
-#keys button { flex:1; background:white; border-radius:5px; padding:0; height:clamp(44px,6.5svh,56px); box-shadow:0 1px 2px #0003; font:16px Arial; }
-#keys button:active { background:#f4d3fe; }
-@media(max-height:560px){ #keys {position:static} section {padding-bottom:0} }
+/* Fonts */
 @font-face {
-  font-family: Mulish;
-  src: url('../fonts/mulish/mulish-latin-wght-normal.woff2');
-  font-weight: 200 1000;
-}
-@font-face {
-  font-family: Sansita;
-  src: url('../fonts/sansita/sansita-latin-700-normal.woff2');
-  font-weight: 700;
-}
-body, header a, header button, h1, #clue, #boxes span, #reveal { font-family: Mulish, sans-serif; }
-.actions button, .primary { font: 700 clamp(20px,3vw,25px)/1.15 Sansita, serif; padding: 13px clamp(12px,4vw,34px); border-radius: 40px; }
-#keys button { font: 18px/24px HelveticaNeue-Light, "Helvetica Neue", Helvetica, Arial, sans-serif; }
-@media (prefers-reduced-motion: no-preference) {
-  .actions button, .primary {
-    transition: transform .3s cubic-bezier(.4,0,.2,1), box-shadow .3s cubic-bezier(.4,0,.2,1), opacity .3s;
-  }
-  .actions button:enabled:active, .primary:active { transform: translate(2px,3px); box-shadow: none; }
-  .highlight { animation: mark .3s ease-out; background-repeat: no-repeat; }
-  @keyframes mark { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+    font-family: Mulish;
+    src: url("../fonts/mulish/mulish-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 1000;
 }
 
-header { padding-top: clamp(4px,2svh,24px); }
-form .actions button { flex: 0 1 204px; padding-inline: 6px; }
-#keys { padding-bottom: max(10px,env(safe-area-inset-bottom)); }
-#keys button { min-width: 0; }
-@media (max-width: 480px) {
-  .actions { gap: 10px; }
-  .actions button { font-size: 19px; }
-  #clue { padding: 15px; }
-  #keys div { gap: 3px; }
-  #keys { padding-inline: 5px; }
-  #keys button { font-size: 16px; }
+@font-face {
+    font-family: Sansita;
+    src: url("../fonts/sansita/sansita-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
 }
-@media (max-height: 680px) {
-  header { padding-top: 0; }
-  section { padding-top: 10px; }
-  #clue { margin-bottom: 18px; padding-block: 10px; }
-  #status { margin-block: 6px; }
-  #reveal { margin-top: 6px; }
+
+@font-face {
+    font-family: Sansita;
+    src: url("../fonts/sansita/sansita-latin-900-italic.woff2") format("woff2");
+    font-weight: 900;
+    font-style: italic;
+}
+
+/* Page */
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    color: #111;
+    background: #add3ff;
+    font: 16px/1.5 Mulish, sans-serif;
+}
+
+header,
+main,
+#keys {
+    max-width: 740px;
+    gap: 1em;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    padding: 16px 16px 0;
+}
+
+#date {
+    font-weight: bold;
+    margin: 0
+}
+
+#author {
+    font-size: 0.8em;
+    margin: 0;
+}
+
+header img {
+    margin-left: auto;
+}
+
+main {
+    text-align: center;
+}
+
+main section {
+    /* Leave room for the fixed keyboard below the clue. */
+    padding: 20px 16px 190px;
+}
+
+button,
+a {
+    padding: 12px 4px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 600 15px/1.3 Mulish, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+header button:hover,
+a:hover {
+    text-decoration: underline;
+}
+
+/* Clue and answer */
+#clue {
+    margin: 0 0 48px;
+    padding: 18px 22px;
+    border-radius: 8px;
+    background: white;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.highlight {
+    background-image: linear-gradient(var(--marker, #fff2b1), var(--marker, #fff2b1));
+    background-repeat: no-repeat;
+}
+
+.answer {
+    display: block;
+    position: relative;
+    max-width: 350px;
+    margin: auto;
+}
+
+.answer input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+#boxes {
+    display: grid;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    container-type: inline-size;
+    overflow: hidden;
+    border: 6px solid black;
+    border-radius: 8px;
+}
+
+#boxes span {
+    display: grid;
+    cursor: pointer;
+    place-items: center;
+    aspect-ratio: 1;
+    background: white;
+    font-size: calc(68cqi / var(--count));
+    font-weight: 1000;
+    line-height: 1;
+}
+
+#boxes span + span {
+    border-left: 3px solid black;
+}
+
+#boxes .current {
+    background: #f4d3fe;
+}
+
+#boxes.solved span {
+    background: #f5d1fd;
+}
+
+#boxes .locked,
+#boxes.solved .locked {
+    background: #fff2b1;
+}
+
+/* Action buttons */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+#progress + .actions {
+    margin-top: 32px;
+}
+
+.actions button,
+.primary {
+    padding: 13px 12px;
+    border: 3px solid black;
+    border-radius: 40px;
+    background: white;
+    box-shadow: 2px 3px black;
+    color: black;
+    font: italic 900 23px/1.15 Sansita, serif;
+}
+
+#back {
+    display: inline-block;
+}
+
+#hint {
+    background: #fff2b1;
+}
+
+#check:disabled {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Hint counter */
+#progress {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 28px auto 0;
+}
+
+#progress span {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff70;
+}
+
+#progress .filled {
+    background: white;
+}
+
+#progress .par {
+    position: relative;
+    border: 2px solid black;
+}
+
+#progress .par::after {
+    position: absolute;
+    top: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    font: italic 700 18px Sansita, serif;
+    content: "par";
+}
+
+#progress .par.filled {
+    background: #fff2b1;
+}
+
+
+/* Dialogs */
+dialog {
+    width: 93%;
+    max-width: 420px;
+    padding: 24px;
+    border: 1px solid #d4deea;
+    border-radius: 12px;
+    background: white;
+    color: inherit;
+}
+
+dialog::backdrop {
+    background: #16305966;
 }
 
 #hints {
-  margin: auto auto max(18px, 3svh);
-  width: min(410px, 94%);
-  max-height: 80svh;
-  padding: 14px 20px 20px;
-  border: 3px solid black;
-  border-radius: 18px;
-  box-shadow: 3px 4px black;
+    width: 94%;
+    max-width: 410px;
+    max-height: 50vh;
+    margin: auto auto 20px;
+    padding: 14px 20px 20px;
+    border: 3px solid black;
+    border-radius: 18px;
+    box-shadow: 3px 4px black;
 }
-#hints::backdrop { background: transparent; }
-.hintTop { display: flex; gap: 12px; align-items: center; }
-.hintTop button { font: 32px/1 Mulish; padding: 4px; }
-#dismiss { margin-left: auto; }
+
+#hints::backdrop {
+    background: transparent;
+}
+
+.hintTop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hintTop button {
+    padding: 4px;
+    font: 32px/1 Mulish, sans-serif;
+}
+
+#dismiss {
+    margin-left: auto;
+}
+
+#previous {
+    margin-right: auto;
+}
+
 #choices button {
-  display: block;
-  width: 100%;
-  padding: 15px 4px;
-  text-align: left;
-  font: 700 23px Sansita, serif;
-  text-decoration: underline 6px var(--marker, #fff2b1);
-  text-underline-offset: -3px;
-  text-decoration-skip-ink: none;
+    display: block;
+    width: 100%;
+    padding: 15px 4px;
+    font: 700 23px Sansita, serif;
+    text-align: left;
+    text-decoration: underline 6px var(--marker, #fff2b1);
+    text-decoration-skip-ink: none;
+    text-underline-offset: -3px;
 }
-#choices button:hover { background: #f6f6f6; }
-#letter { border-top: 1px solid #ddd; margin-top: 10px; }
-[data-role="indicator"] { --marker: #f5d1fd; }
-[data-role="definition"] { --marker: #d5e8ff; }
-#clue .highlight { background-image: linear-gradient(var(--marker, #fff2b1), var(--marker, #fff2b1)); }
-#boxes .locked { background: #fff2b1; }
-#detail { font-size: 18px; line-height: 1.65; margin-bottom: 4px; }
+
+#choices button:hover {
+    background: #f6f6f6;
+}
+
+#letter {
+    margin-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+[data-role="indicator"] {
+    --marker: #f5d1fd;
+}
+
+[data-role="definition"] {
+    --marker: #d5e8ff;
+}
+
+#detail {
+    margin-bottom: 4px;
+    font-size: 18px;
+    line-height: 1.75;
+}
+
+/* On-screen keyboard */
+#keys {
+    position: fixed;
+    inset: auto 0 0;
+    padding: 6px 10px 10px;
+    background: #add3ff;
+}
+
+#keys div {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+#keys button {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0;
+    border-radius: 5px;
+    background: white;
+    box-shadow: 0 1px 2px #0003;
+    font: 18px/24px "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+#keys button:active {
+    background: #f4d3fe;
+}
+
+body:has(#hints[open]) #keys {
+    opacity: .25;
+}
+
+/* Finished puzzle */
+.finished section {
+    padding-bottom: 32px;
+}
+
+.finished #clue {
+    margin-bottom: 18px;
+}
+
+#result {
+    max-width: 440px;
+    margin: 20px auto;
+    padding: 24px;
+    border: 4px solid black;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 4px 4px black;
+}
+
+#result h2 {
+    margin: 0;
+    font: italic 700 28px Sansita, serif;
+}
+
+#result #progress span {
+    border: 2px solid black;
+    background: #f5d1fd;
+}
+
+#result #progress .filled {
+    background: white;
+}
+
+#result #progress .par {
+    background: #fff2b1;
+}
+
+#result .par::after {
+    display: none;
+}
+
+#result p {
+    margin-bottom: 0;
+}
+
+/* Smaller screens */
+@media (max-width: 480px) {
+    #clue {
+        padding: 15px;
+        font-size: 22px;
+    }
+
+    .actions {
+        gap: 10px;
+    }
+
+    .actions button,
+    .primary {
+        font-size: 19px;
+    }
+
+    #keys {
+        padding-inline: 5px;
+    }
+
+    #keys div {
+        gap: 3px;
+    }
+
+    #keys button {
+        font-size: 16px;
+    }
+}
+
+@media (max-height: 740px) {
+    header {
+        padding-top: 0;
+    }
+
+    main section {
+        padding-top: 10px;
+    }
+
+    #clue {
+        margin-bottom: 20px;
+    }
+
+    #progress {
+        margin-top: 15px;
+    }
+
+}
+
+@media (max-height: 560px) {
+    #keys {
+        position: static;
+    }
+
+    main section {
+        padding-bottom: 0;
+    }
+}
+
+/* Motion */
 @media (prefers-reduced-motion: no-preference) {
-  #hints[open], #detail:not([hidden]) { animation: rise .2s ease-out; }
-}
+    .actions button,
+    .primary {
+        transition: transform .3s ease, box-shadow .3s ease, opacity .3s ease;
+    }
 
-body:has(#hints[open]) #keys { opacity: .25; }
-#hints { max-height: min(49svh, 390px); }
-#detail { line-height: 1.75; }
-#previous { margin-right: auto; }
-#progress { display:flex; justify-content:center; gap:8px; margin:28px auto 0; }
-#progress span { width:18px; height:18px; background:#ffffff70; border-radius:50%; }
-#progress .filled { background:white; }
-#progress .par { border:2px solid black; position:relative; }
-#progress .par::after { content:'par'; position:absolute; top:17px; left:50%; transform:translateX(-50%); font:italic 700 18px Sansita; }
-#progress .par.filled { background:#fff2b1; }
-#status { margin: 24px auto 6px; min-height: 20px; }
-#result { margin:20px auto; max-width:440px; padding:24px; background:white; border:4px solid black; border-radius:14px; box-shadow:4px 4px black; }
-#result h2 { font:italic 700 28px Sansita; }
-#result #progress span { border:2px solid black; background:#f5d1fd; }
-#result #progress .filled { background:white; }
-#result #progress .par { background:#fff2b1; }
-#result #progress .par::after { display:none; }
-#result p { margin-bottom:0; }
-.finished section { padding-bottom:32px; }
-.finished #clue { margin-bottom:18px; }
-@font-face {
-  font-family: "Answer Sansita";
-  src: url('../fonts/sansita/sansita-latin-900-italic.woff2');
-  font-style: italic;
-  font-weight: 900;
-}
-#boxes.solved span { font:italic 900 clamp(29px,8vw,40px) "Answer Sansita", serif; text-transform:lowercase; }
-#boxes.solved .locked { background:#fff2b1; }
-@media(prefers-reduced-motion:no-preference) {
-  #result { animation:rise .35s ease-out; }
-  #keys { transition:opacity .2s; }
-}
-@media(max-height:740px) {
-  #progress { margin-top:15px; }
-  #status { margin:20px auto 4px; }
-  #clue { margin-bottom:20px; }
-  #reveal { margin-top:5px; }
-}
+    .actions button:enabled:active,
+    .primary:active {
+        transform: translate(2px, 3px);
+        box-shadow: none;
+    }
 
+    .highlight {
+        animation: mark .3s ease-out;
+    }
+
+    #boxes.solved,
+    #result,
+    #hints[open],
+    #detail {
+        animation: rise .3s ease-out;
+    }
+
+    #keys {
+        transition: opacity .2s;
+    }
+
+    @keyframes mark {
+        from {
+            background-size: 0 100%;
+        }
+
+        to {
+            background-size: 100% 100%;
+        }
+    }
+
+    @keyframes rise {
+        from {
+            opacity: .3;
+            transform: translateY(6px);
+        }
+    }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connections</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../game-header.css">
+<link rel="stylesheet" href="../shared/toastify/toastify.min.css">
+<link rel="stylesheet" href="../shared/game-toast.css">
+<script defer src="../shared/toastify/toastify.min.js"></script>
+<script defer src="../shared/game-toast.js"></script>
+<script defer src="puzzle.js"></script>
+<script defer src="game.js"></script>
+<header class="game-header">
+    <a href="../index.html"><img src="../icons/arrow-left.svg" alt="" width="23"> Games</a>
+    <h1>Connections</h1>
+    <span class="game-header-icon" aria-hidden="true">
+        <img src="../icons/circle-question-mark.svg" alt="" width="28">
+    </span>
+</header>
+<main>
+    <section id="board" aria-label="Puzzle"></section>
+    <footer><span id="lives"></span><button id="shuffle">Shuffle</button><button id="clear">Deselect All</button><button
+            id="submit">Submit</button></footer>
+</main>
+
+</html>

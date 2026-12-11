@@ -1,0 +1,168 @@
+@font-face {
+    font-family: Sansita;
+    src: url("fonts/sansita/sansita-latin-900-italic.woff2") format("woff2");
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    --ink: #4b253e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 50% 29%, #fff9e5 0%, #fff0d7 58%, #ffdfcd 100%);
+    color: var(--ink);
+}
+
+.birthday {
+    width: 100%;
+    max-width: 47rem;
+    padding: 1.25rem 1.25rem 2.25rem;
+}
+
+.birthday-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 9 / 5;
+    min-height: 11rem;
+}
+
+.birthday-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 7% 4%;
+    border: 1px dashed #b94a6866;
+    border-radius: 52% 48% 49% 51%;
+    transform: rotate(-8deg);
+    content: "";
+}
+
+.birthday-card h1 {
+    width: 72%;
+    margin: 0;
+    transform: rotate(-4deg);
+    filter: drop-shadow(0 5px 0 #b13e5030);
+}
+
+.birthday-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sprite {
+    position: absolute;
+    width: var(--size);
+    top: var(--top);
+    left: var(--left);
+    filter: drop-shadow(0 5px 3px #6c2b3a26);
+    transform: rotate(var(--tilt));
+    animation: float var(--tempo) ease-in-out var(--phase) infinite alternate;
+    pointer-events: none;
+}
+
+.gift { --size: 15%; --top: 12%; --left: 0%; --tilt: -16deg; --tempo: 2.7s; --phase: -1.5s; }
+.cake { --size: 17%; --top: 57%; --left: 82%; --tilt: 11deg; --tempo: 3.1s; --phase: -.5s; }
+.star { --size: 9%; --top: 9%; --left: 84%; --tilt: 13deg; --tempo: 2.1s; --phase: -.8s; }
+.heart { --size: 10%; --top: 72%; --left: 5%; --tilt: -16deg; --tempo: 3.3s; --phase: -2.1s; }
+
+@keyframes float {
+    from { transform: translate(-5%, 12%) rotate(calc(var(--tilt) - 6deg)); }
+    to { transform: translate(6%, -13%) rotate(calc(var(--tilt) + 7deg)); }
+}
+
+.games {
+    display: grid;
+    gap: 2rem;
+    width: 100%;
+    margin-top: 1.25rem;
+}
+
+.game {
+    display: grid;
+    grid-template-columns: 2.45rem 1fr auto;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3.85rem;
+    padding: .63rem .85rem;
+    border: 2px solid var(--ink);
+    border-radius: 17px 14px 19px 13px;
+    background: var(--paper);
+    box-shadow: 2px 5px 0 var(--ink);
+    color: var(--ink);
+    font: italic 900 1.5rem/1 Sansita, Georgia, serif;
+    text-decoration: none;
+    transform: rotate(var(--angle));
+    transition: transform .22s cubic-bezier(.2, .8, .35, 1.45), box-shadow .18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 40rem) {
+    .birthday { padding-inline: 2rem; }
+    .games { margin-top: 2rem; }
+    .game {
+        gap: 1rem;
+        padding-inline: 1.25rem;
+        font-size: 2rem;
+    }
+}
+
+.connections { --paper: #e8c4f2; --angle: -1.5deg; }
+.wordle { --paper: #d8e8ac; --angle: 1deg; }
+.cryptic { --paper: #c8e6f8; --angle: -1deg; }
+
+.game:focus-visible {
+    outline: 2px dashed var(--ink);
+    outline-offset: 6px;
+}
+
+@media (hover: hover) {
+    .game:hover {
+        transform: translateY(-4px);
+        box-shadow: 2px 9px 0 var(--ink);
+    }
+}
+
+.game:active {
+    transform: translate(2px, 4px);
+    box-shadow: 0 1px 0 var(--ink);
+}
+
+.arrow { font: bold 1.4rem/1 system-ui, sans-serif; }
+
+.game-icon {
+    display: grid;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: .3rem;
+    gap: .15rem;
+    border: 1.5px solid var(--ink);
+    border-radius: .5rem;
+    background: #fff5df;
+    transform: rotate(-8deg);
+}
+
+.connections-icon { grid-template: repeat(2, 1fr) / repeat(2, 1fr); }
+.wordle-icon { grid-template: repeat(2, 1fr) / repeat(3, 1fr); }
+.game-icon i { background: #835283; border-radius: 2px; }
+.connections-icon i:nth-child(1), .wordle-icon i:nth-child(2) { background: #d0992b; }
+.connections-icon i:nth-child(2) { background: #58819b; }
+.connections-icon i:nth-child(3), .wordle-icon i:nth-child(n+4) { background: #557940; }
+.wordle-icon i:nth-child(1), .wordle-icon i:nth-child(3) { background: #9a8c9b; }
+.cryptic-icon { place-items: center; font-size: 1.65rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .sprite { animation: none; }
+    .game { transition: none; }
+}
