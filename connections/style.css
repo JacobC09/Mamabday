@@ -55,6 +55,7 @@ button:disabled {
 }
 
 #board button {
+    white-space: nowrap;
     background: #efefe6
 }
 

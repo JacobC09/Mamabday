@@ -93,6 +93,25 @@ groups.forEach((group, index) => {
     }
 })
 
+function fitTileWords() {
+    const tiles = board.querySelectorAll("button")
+    for (const tile of tiles) tile.style.fontSize = ""
+
+    const range = document.createRange()
+    for (const tile of tiles) {
+        range.selectNodeContents(tile)
+        const width = range.getBoundingClientRect().width
+        const style = getComputedStyle(tile)
+        const available = tile.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+        if (available > 0 && width > available) {
+            tile.style.fontSize = parseFloat(style.fontSize) * (available - 1) / width + "px"
+        }
+    }
+}
+
+new ResizeObserver(fitTileWords).observe(board)
+window.addEventListener("resize", fitTileWords)
+
 async function duringAnimation(action) {
     board.inert = true
     shuffle.parentElement.inert = true
@@ -126,7 +145,6 @@ submit.onclick = () => duringAnimation(async () => {
         await reveal(ids[0])
         solved++
         clearSelection()
-        if (solved < 4) showGameToast("Correct! " + solved + " of 4 groups found.")
     } else {
         if (!reducedMotion.matches) {
             await Promise.allSettled(tiles.map(tile =>
@@ -135,7 +153,7 @@ submit.onclick = () => duringAnimation(async () => {
             ))
         }
         remaining--
-        if (remaining) showGameToast(matches === 3 ? "One word away!" : "Try another combination.")
+        if (remaining && matches === 3) showGameToast("One word away")
         update()
     }
     if (!remaining || solved === 4) {
@@ -147,9 +165,6 @@ submit.onclick = () => duringAnimation(async () => {
                 await reveal(index)
             }
         }
-        showGameToast(remaining
-            ? "You found all four groups!"
-            : "No mistakes left. You found " + solved + " of 4 groups.", 6500)
         shuffle.hidden = clearButton.hidden = true
         submit.disabled = false
         submit.textContent = "Play again"

@@ -65,7 +65,6 @@ function updateTurn() {
     again.hidden = !finished
     keyboard.inert = finished
     if (won) {
-        showGameToast("You got it in " + guesses.length + " of " + total + "!", 6500)
     } else if (finished) {
         showGameToast("The word was " + target + ".", 6500)
     } else {

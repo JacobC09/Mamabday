@@ -157,7 +157,6 @@ letterHint.onclick = () => {
   render()
   if (locked === answer.length) finish(false)
   else {
-    showGameToast("Letter " + locked + " revealed")
     input.focus({ preventScroll: true })
   }
 }

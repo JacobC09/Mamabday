@@ -1,14 +1,14 @@
 const puzzle = {
     clue: [
-        { text: "Flower", role: "definition" },
-        { text: "lit up", role: "letters" },
-        { text: "unexpectedly", role: "indicator" }
+        { text: "Mother", role: "definition" },
+        { text: "initially", role: "indicator" },
+        { text: "believes everything tastes horrible", role: "fodder" },
     ],
-    answer: "TULIP",
+    answer: "BETH",
     hints: [
-        { role: "definition", text: "The first word tells you what the answer means. Think of something that blooms in spring." },
-        { role: "indicator", text: "“Unexpectedly” signals an anagram. Some letters in the clue are out of order." },
-        { role: "letters", text: "Try rearranging all five letters of LIT UP. Ignore the space." }
+        { role: "definition", text: "What the answer means." },
+        { role: "indicator", text: "Asks us to look at the first letter of neighboring fodder." },
+        { role: "fodder", text: "The highlighted words are the fodder. Take one letter from each word." }
     ],
-    explanation: "“Unexpectedly” tells you to rearrange LIT UP. Those five letters spell TULIP, a flower."
+    explanation: "“Initially” tells you to look at the first letter of each word. Those four letters spell BETH."
 }
