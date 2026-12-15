@@ -18,9 +18,10 @@ for (const part of puzzle.clue) {
   const fragment = document.createElement("span")
   fragment.dataset.role = part.role
   fragment.textContent = part.text
-  clue.append(fragment, " ")
+  if (clue.hasChildNodes() && !part.text.startsWith(",")) clue.append(" ")
+  clue.append(fragment)
 }
-clue.append("(" + answer.length + ")")
+clue.append(" (" + answer.length + ")")
 boxes.style.setProperty("--count", answer.length)
 for (const [index] of letters.entries()) {
   const box = document.createElement("span")

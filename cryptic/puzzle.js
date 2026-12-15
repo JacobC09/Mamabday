@@ -1,14 +1,16 @@
 const puzzle = {
     clue: [
         { text: "Mother", role: "definition" },
-        { text: "initially", role: "indicator" },
-        { text: "believes everything tastes horrible", role: "fodder" },
+        { text: ",", role: "connector" },
+        { text: "at heart,", role: "indicator" },
+        { text: "can", role: "connector" },
+        { text: "be thoughtful", role: "fodder" },
     ],
     answer: "BETH",
     hints: [
         { role: "definition", text: "What the answer means." },
-        { role: "indicator", text: "Asks us to look at the first letter of neighboring fodder." },
-        { role: "fodder", text: "The highlighted words are the fodder. Take one letter from each word." }
+        { role: "indicator", text: "Look for a specific position in neighboring fodder." },
+        { role: "fodder", text: "Our answer will be found here." }
     ],
-    explanation: "“Initially” tells you to look at the first letter of each word. Those four letters spell BETH."
+    explanation: "The answer is BETH. The definition is 'Mother'. The indicator 'at heart' tells us to take the middle letter of the fodder 'be thoughtful', which is 'BETH'."
 }

@@ -171,8 +171,8 @@ a:hover {
     gap: 16px;
 }
 
-#progress + .actions {
-    margin-top: 32px;
+form #progress {
+    margin-block: 48px;
 }
 
 .actions button,
@@ -442,6 +442,10 @@ body:has(#hints[open]) #keys {
 
     #progress {
         margin-top: 15px;
+    }
+
+    form #progress {
+        margin-block: 24px;
     }
 
 }
